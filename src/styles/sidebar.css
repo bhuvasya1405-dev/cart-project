@@ -7,8 +7,9 @@
   width: 260px;
   height: 100vh;
 
-  background: #111;
+  background: brown;
   color: white;
+  cursor: pointer;
 
   padding: 20px;
 

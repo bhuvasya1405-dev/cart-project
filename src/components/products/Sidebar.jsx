@@ -1,5 +1,6 @@
-import { products } from "../data/Product";
-import "../styles/sidebar.css";
+import { products } from "../../data/Product";
+import "../../data/Product";
+import "../../styles/sidebar.css";
 
 export default function Sidebar({ setSelected, isOpen, setIsOpen }) {
 

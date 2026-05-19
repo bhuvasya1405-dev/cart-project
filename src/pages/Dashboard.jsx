@@ -1,12 +1,12 @@
 import { useState, useEffect } from "react";
 import { products } from "../data/Product";
-import ProductCard from "../components/ProductCard";
-import Navbar from "../components/Navbar";
-import Sidebar from "../components/Sidebar";
+import ProductCard from "../components/products/ProductCard";
+import Navbar from "../components/products/Navbar";
+import Sidebar from "../components/products/Sidebar";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
-import "./Dashboard.css";
+import "../styles/Dashboard.css";
 
 export default function Dashboard() {
   const [selected, setSelected] = useState(null);

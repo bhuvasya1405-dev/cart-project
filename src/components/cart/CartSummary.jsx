@@ -1,6 +1,6 @@
 import { useSelector } from "react-redux";
 
-import "./CartSummary.css";
+import "../../styles/CartSummary.css";
 
 export default function CartSummary() {
 
@@ -18,7 +18,7 @@ export default function CartSummary() {
     0
   );
 
-  const discount = subTotal * 0.2;
+  const discount = subTotal * 0.1;
 
   const deliveryFee = 15;
 

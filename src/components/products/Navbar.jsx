@@ -1,11 +1,12 @@
 import { useSelector, useDispatch } from "react-redux";
-import { logout } from "../features/authSlice";
 import { useNavigate } from "react-router-dom";
-import { useTheme } from "../context/ThemeContext";
-import "../styles/navbar.css";
+import { logout } from "../../features/authSlice";
+import { useTheme } from "../../context/ThemeContext";
+import "../../styles/navbar.css";
+
+
 
 export default function Navbar({ setIsOpen }) {
-
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { darkMode, toggleTheme } = useTheme();
@@ -16,8 +17,12 @@ export default function Navbar({ setIsOpen }) {
     state.cart.cartItems.reduce((sum, item) => sum + item.quantity, 0)
   );
 
+  const wishlistCount = useSelector(
+    (state) => state.wishlist.items.length
+  );
+
   const handleLogout = () => {
-    dispatch(logout()); 
+    dispatch(logout());
   };
 
   return (
@@ -39,19 +44,21 @@ export default function Navbar({ setIsOpen }) {
           onClick={toggleTheme}
         ></i>
 
-    
         <span className="user">
           <i className="bx bx-user"></i>
           {user?.fullName}
         </span>
 
-        
-        <span onClick={() => navigate("/cart")}>
-          <i className="bx bx-cart"></i>
-          {cartCount}
+        <span onClick={() => navigate("/wishlist")}>
+          <i className="bx bx-heart"></i>
+          {wishlistCount > 0 && wishlistCount}
         </span>
 
-    
+        <span onClick={() => navigate("/cart")}>
+          <i className="bx bx-cart"></i>
+          {cartCount > 0 && cartCount}
+        </span>
+
         <i
           className="bx bx-log-out"
           onClick={handleLogout}

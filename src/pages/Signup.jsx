@@ -5,10 +5,13 @@ import { useNavigate } from "react-router-dom";
 import "../styles/auth.css";
 
 export default function Signup() {
+
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
   const error = useSelector((state) => state.auth.error);
+
+  const [successMessage, setSuccessMessage] = useState("");
 
   const [form, setForm] = useState({
     fullName: "",
@@ -18,8 +21,15 @@ export default function Signup() {
   });
 
   const handleChange = (e) => {
+
     dispatch(clearError());
-    setForm({ ...form, [e.target.name]: e.target.value });
+
+    setSuccessMessage("");
+
+    setForm({
+      ...form,
+      [e.target.name]: e.target.value
+    });
   };
 
   const validateEmail = (email) => {
@@ -31,6 +41,7 @@ export default function Signup() {
   };
 
   const handleSubmit = (e) => {
+
     e.preventDefault();
 
     if (
@@ -39,53 +50,70 @@ export default function Signup() {
       !form.password ||
       !form.confirmPassword
     ) {
-      alert("All fields are required");
+      setSuccessMessage("All fields are required");
       return;
     }
 
     if (!validateEmail(form.email)) {
-      alert("Invalid email format");
+      setSuccessMessage("Invalid email format");
       return;
     }
 
     if (!validatePassword(form.password)) {
-      alert(
+      setSuccessMessage(
         "Password must be 8+ chars, include uppercase, lowercase, number & special char"
       );
       return;
     }
 
     if (form.password !== form.confirmPassword) {
-      alert("Passwords do not match");
+      setSuccessMessage("Passwords do not match");
+      return;
+    }
+
+    const users =
+      JSON.parse(localStorage.getItem("users")) || [];
+
+    const exists = users.find(
+      (u) =>
+        u.email.toLowerCase() ===
+        form.email.toLowerCase()
+    );
+
+    if (exists) {
+      setSuccessMessage(
+        "User already exists with this email"
+      );
       return;
     }
 
     dispatch(signup(form));
+    setSuccessMessage("Signup successful!");
 
     setTimeout(() => {
-      const users = JSON.parse(localStorage.getItem("users")) || [];
-      const exists = users.find((u) => u.email === form.email);
-
-      if (!exists) {
-        navigate("/");
-      }
-    }, 100);
+      navigate("/");
+    }, 1500);
   };
 
   return (
+
     <div className="auth-container">
+
       <h2>Signup</h2>
 
       <form onSubmit={handleSubmit}>
+
         <input
           name="fullName"
           placeholder="Full Name"
+          value={form.fullName}
           onChange={handleChange}
         />
 
         <input
           name="email"
           placeholder="Email"
+          value={form.email}
           onChange={handleChange}
         />
 
@@ -93,6 +121,7 @@ export default function Signup() {
           name="password"
           type="password"
           placeholder="Password"
+          value={form.password}
           onChange={handleChange}
         />
 
@@ -100,23 +129,43 @@ export default function Signup() {
           name="confirmPassword"
           type="password"
           placeholder="Confirm Password"
+          value={form.confirmPassword}
           onChange={handleChange}
         />
 
-        <button type="submit">Signup</button>
+        <button type="submit">
+          Signup
+        </button>
+
       </form>
 
-      {error && <p style={{ color: "red" }}>{error}</p>}
+      {successMessage && (
+        <p className="message">
+          {successMessage}
+        </p>
+      )}
+
+      {error && (
+        <p style={{ color: "red" }}>
+          {error}
+        </p>
+      )}
 
       <p>
         Already have an account?{" "}
+
         <span
-          style={{ color: "blue", cursor: "pointer" }}
+          style={{
+            color: "blue",
+            cursor: "pointer"
+          }}
           onClick={() => navigate("/")}
         >
           Login
         </span>
+
       </p>
+
     </div>
   );
 }

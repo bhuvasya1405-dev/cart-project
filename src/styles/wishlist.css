@@ -1,0 +1,59 @@
+.wishlist-page {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.wishlist-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s ease;
+  background: #d03131;
+}
+
+.back-btn:hover {
+  transform: scale(1.05);
+}
+
+.wishlist-empty {
+  text-align: center;
+  margin-top: 100px;
+}
+
+.product-empty i {
+  font-size: 50px;
+  margin-bottom: 10px;
+}
+
+.product-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+
+body.dark .wishlist-page {
+  color: #fff;
+}
+
+body.dark .back-btn {
+  background: #2a2a2a;
+  color: #fff;
+}
+
+body.dark .wishlist-empty {
+  color: #ddd;
+}

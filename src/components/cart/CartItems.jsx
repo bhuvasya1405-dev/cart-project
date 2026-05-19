@@ -1,12 +1,6 @@
 import { useDispatch } from "react-redux";
-
-import {
-  increment,
-  decrement,
-  removeFromCart,
-} from "../features/cartSlice";
-
-import "./CartItems.css";
+import { increment, decrement, removeFromCart,} from "../../features/cartSlice";
+import "../../styles/CartItems.css";
 
 export default function CartItems({ item }) {
 
@@ -15,7 +9,7 @@ export default function CartItems({ item }) {
   return (
     <div className="cart-card">
 
-      <div>
+      <div className = "cart-image">
         <img
           className="card-details"
           src={item.img}
@@ -23,16 +17,7 @@ export default function CartItems({ item }) {
         />
       </div>
 
-      <div>
-        <i
-          className="bx bx-trash"
-          onClick={() =>
-            dispatch(removeFromCart(item.id))
-          }
-        ></i>
-      </div>
-
-      <div className="cart-text">
+      <div className="cart-info">
         <p>Item: {item.name}</p>
         <p>Size: {item.size}</p>
         <p>Price: ${item.price}</p>
@@ -55,6 +40,15 @@ export default function CartItems({ item }) {
           }
         ></i>
 
+      </div>
+
+      <div>
+        <i
+          className="bx bx-trash"
+          onClick={() =>
+            dispatch(removeFromCart(item.id))
+          }
+        ></i>
       </div>
 
     </div>
